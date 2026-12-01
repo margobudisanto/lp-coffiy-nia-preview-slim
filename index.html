@@ -1159,23 +1159,28 @@
     <script src="https://gofuntck.vercel.app/tracker.js" data-business="coffiy-stamina-lr3jj9" data-api="https://gofuntck.vercel.app/api/track"></script>
 
     <script>
-      /* GoFunTck — Ref_ID saat klik CTA (LP tanpa form, 1 Des 2026).
+      /* GoFunTck — Ref_ID saat klik CTA (LP tanpa form, 1 Des 2026;
+         revisi 1 Des 2026: tanpa tab kosong).
          Ketujuh CTA adalah link WA langsung dengan sapaan awal. Saat diklik:
          - bila pengunjung ini sudah punya Ref_ID di sessionStorage, pakai
            itu (jangan buat baris lead baru tiap klik);
          - bila belum, minta Ref_ID ke GoFunTck (POST /api/track,
-           event 'wa_click') lalu buka WA dengan sapaan yang kode
+           event 'wa_click') lalu pindah ke WA dengan sapaan yang kode
            vouchernya = Ref_ID itu;
          - bila GoFunTck gagal/lambat (batas 7 dtk) atau tidak termuat,
-           tetap buka link asal dengan kode [99132] — pengunjung TIDAK
-           BOLEH gagal sampai ke WA.
-         Tab WA dibuka SEGERA dalam gestur klik (tab kosong) supaya tidak
-         diblokir pemblokir pop-up saat menunggu Ref_ID; URL-nya diisi
-         begitu Ref_ID didapat (atau link asal bila gagal). */
+           tetap pindah ke link asal dengan kode [99132] — pengunjung
+           TIDAK BOLEH gagal sampai ke WA.
+         Pindah SELALU di tab yang sama (window.location.href) — navigasi
+         tab yang sama tidak pernah diblokir pemblokir pop-up, jadi TIDAK
+         ADA tab kosong yang dibuka dulu. Selama menunggu
+         Ref_ID, tombol menampilkan "Membuka WhatsApp..." dan klik
+         berikutnya diabaikan. */
       (function () {
         var REF_KEY = "gft_ref_id";
         var GREETING_HEAD = "Kode Voucher Gratis Ongkir [";
         var GREETING_TAIL = "]\n\n*Halo Min, saya tertarik dengan Coffiy. Mau tanya dulu soal manfaat, paket, dan harganya.*";
+        var LOADING_LABEL = "Membuka WhatsApp...";
+        var busy = false;
 
         function storedRef() {
           try { return window.sessionStorage.getItem(REF_KEY); } catch (e) { return null; }
@@ -1192,10 +1197,20 @@
             return link.href;
           }
         }
-        function openWa(url) {
-          var w = null;
-          try { w = window.open(url, "_blank", "noopener"); } catch (e) { w = null; }
-          if (!w) { window.location.href = url; }
+        /* Tampilkan status loading di tombol; kembalikan teks asli bila
+           gagal (tombol ikon tanpa teks dibiarkan apa adanya). */
+        function setLoading(cta) {
+          var saved = null;
+          if (cta.textContent && cta.textContent.trim() !== "") {
+            saved = cta.innerHTML;
+            cta.textContent = LOADING_LABEL;
+          }
+          try { cta.setAttribute("aria-disabled", "true"); } catch (e) { /* abaikan */ }
+          return saved;
+        }
+        function clearLoading(cta, saved) {
+          if (saved !== null) { cta.innerHTML = saved; }
+          try { cta.removeAttribute("aria-disabled"); } catch (e) { /* abaikan */ }
         }
 
         document.addEventListener("click", function (e) {
@@ -1203,34 +1218,35 @@
           if (!t || !t.closest) return;
           var cta = t.closest("[data-gofuntck-cta]");
           if (!cta || !cta.href) return;
+          if (busy) return;
+          var savedLabel = null;
           try {
             e.preventDefault();
-            var ref = storedRef();
-            if (ref) { openWa(waUrlWithRef(cta, ref)); return; }
-            var gft = window.GoFunTck;
-            if (!gft || !gft.submitWaClick) { openWa(cta.href); return; }
-            var win = null;
-            try { win = window.open("about:blank", "_blank"); } catch (err) { win = null; }
+            busy = true;
+            savedLabel = setLoading(cta);
             var done = false;
-            var go = function (url) {
+            var go = function (url, restore) {
               if (done) return;
               done = true;
-              if (win && !win.closed) {
-                try { win.location.href = url; return; } catch (err) { /* jatuh ke openWa */ }
-              }
-              openWa(url);
+              if (restore) { clearLoading(cta, savedLabel); }
+              window.location.href = url;
             };
+            var ref = storedRef();
+            if (ref) { go(waUrlWithRef(cta, ref), false); return; }
+            var gft = window.GoFunTck;
+            if (!gft || !gft.submitWaClick) { go(cta.href, true); return; }
             gft.submitWaClick(cta).then(function (res) {
               if (res && res.ok && res.ref_id) {
                 storeRef(res.ref_id);
-                go(waUrlWithRef(cta, res.ref_id));
+                go(waUrlWithRef(cta, res.ref_id), false);
               } else {
-                go(cta.href);
+                go(cta.href, true);
               }
-            }).catch(function () { go(cta.href); });
+            }).catch(function () { go(cta.href, true); });
           } catch (err) {
-            try { window.open(cta.href, "_blank", "noopener"); }
-            catch (e2) { window.location.href = cta.href; }
+            try { clearLoading(cta, savedLabel); } catch (e2) { /* abaikan */ }
+            busy = false;
+            window.location.href = cta.href;
           }
         });
       })();
