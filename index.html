@@ -1174,13 +1174,19 @@
          tab yang sama tidak pernah diblokir pemblokir pop-up, jadi TIDAK
          ADA tab kosong yang dibuka dulu. Selama menunggu
          Ref_ID, tombol menampilkan "Membuka WhatsApp..." dan klik
-         berikutnya diabaikan. */
+         berikutnya diabaikan. Saat kembali dengan tombol back, pendengar
+         `pageshow` di bawah mereset tombol dan flag `busy` (bfcache). */
       (function () {
         var REF_KEY = "gft_ref_id";
         var GREETING_HEAD = "Kode Voucher Gratis Ongkir [";
         var GREETING_TAIL = "]\n\n*Halo Min, saya tertarik dengan Coffiy. Mau tanya dulu soal manfaat, paket, dan harganya.*";
         var LOADING_LABEL = "Membuka WhatsApp...";
         var busy = false;
+        /* Label asli tiap tombol yang sedang loading, dicatat di sini
+           supaya bisa dikembalikan saat halaman ditampilkan kembali
+           (bfcache) — variabel lokal handler klik tidak bisa dijangkau
+           dari sana. */
+        var savedLabels = new WeakMap();
 
         function storedRef() {
           try { return window.sessionStorage.getItem(REF_KEY); } catch (e) { return null; }
@@ -1203,6 +1209,7 @@
           var saved = null;
           if (cta.textContent && cta.textContent.trim() !== "") {
             saved = cta.innerHTML;
+            try { savedLabels.set(cta, saved); } catch (e) { /* abaikan */ }
             cta.textContent = LOADING_LABEL;
           }
           try { cta.setAttribute("aria-disabled", "true"); } catch (e) { /* abaikan */ }
@@ -1249,6 +1256,30 @@
             window.location.href = cta.href;
           }
         });
+
+        /* Reset saat halaman ditampilkan kembali. Saat pengunjung kembali
+           dengan tombol back, browser mengembalikan halaman dari bfcache
+           TANPA memuat ulang — flag `busy` masih true dan tombol yang
+           diklik masih menampilkan "Membuka WhatsApp..." + aria-disabled,
+           sehingga SEMUA CTA jadi mati (klik diabaikan `if (busy) return`).
+           `pageshow` jalan di setiap penayangan ulang termasuk bfcache
+           (event.persisted === true), jadi reset di sini: bersihkan flag,
+           kembalikan label asli tombol, hapus aria-disabled di semua CTA. */
+        function resetCtas() {
+          busy = false;
+          var ctas = document.querySelectorAll("[data-gofuntck-cta]");
+          for (var i = 0; i < ctas.length; i++) {
+            var cta = ctas[i];
+            try { cta.removeAttribute("aria-disabled"); } catch (e) { /* abaikan */ }
+            var saved = null;
+            try { saved = savedLabels.get(cta); } catch (e) { /* abaikan */ }
+            if (saved !== null && saved !== undefined) {
+              try { cta.innerHTML = saved; } catch (e) { /* abaikan */ }
+              try { savedLabels.delete(cta); } catch (e) { /* abaikan */ }
+            }
+          }
+        }
+        window.addEventListener("pageshow", function () { resetCtas(); });
       })();
     </script>
   </body>
