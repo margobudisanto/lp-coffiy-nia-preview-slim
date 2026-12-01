@@ -367,94 +367,6 @@
       }
       .lb-close:active{ transform:scale(.94); }
 
-      /* ---------- MODAL FORM LEAD (GoFunTck) ---------- */
-      .lead-modal{
-        position:fixed; inset:0; z-index:80;
-        display:flex; align-items:flex-end; justify-content:center;
-        background:rgba(5,5,8,.84); backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px);
-      }
-      .lead-modal[hidden]{ display:none; }
-      .lead-card{
-        position:relative; width:100%; max-width:520px; max-height:92dvh; overflow-y:auto;
-        background:linear-gradient(180deg,#26262e,#17171c);
-        border:1px solid var(--line); border-bottom:none;
-        border-radius:20px 20px 0 0;
-        padding:26px 22px calc(24px + env(safe-area-inset-bottom));
-        box-shadow:0 -18px 50px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
-      }
-      .lead-modal.open .lead-card{ animation:leadUp .32s cubic-bezier(.2,.9,.3,1); }
-      @keyframes leadUp{ from{ transform:translateY(30px); opacity:.35; } to{ transform:none; opacity:1; } }
-      @media (prefers-reduced-motion: reduce){
-        .lead-modal.open .lead-card{ animation:none; }
-      }
-      @media (min-width:640px){
-        .lead-modal{ align-items:center; padding:20px; }
-        .lead-card{ border-radius:20px; border-bottom:1px solid var(--line); }
-      }
-      @media (max-width:639px){
-        /* Modal muat satu layar HP tanpa scroll (target 390x844 & 360x740) */
-        .lead-card{ padding:16px 18px calc(14px + env(safe-area-inset-bottom)); }
-        .lead-close{ top:10px; right:10px; width:32px; height:32px; }
-        .lead-voucher{ font-size:10.5px; padding:5px 11px; gap:6px; }
-        .lead-title{ font-size:21px; line-height:1.1; margin-top:10px; }
-        .lead-sub{ margin-top:8px; font-size:13px; line-height:1.45; }
-        .lead-form{ margin-top:14px; gap:10px; }
-        .lead-field label{ font-size:12px; margin-bottom:4px; }
-        .lead-field input, .lead-field textarea{ padding:9px 12px; }
-        .lead-field textarea{ min-height:56px; }
-        .lead-submit{ min-height:48px; padding:11px 20px; font-size:16px; }
-        .lead-note{ font-size:12px; line-height:1.4; }
-      }
-      .lead-close{
-        position:absolute; top:14px; right:14px;
-        width:38px; height:38px; border-radius:50%; cursor:pointer;
-        display:grid; place-items:center; padding:0;
-        background:rgba(208,170,92,.1); border:1.5px solid var(--gold); color:var(--gold-hi);
-        -webkit-tap-highlight-color:transparent;
-      }
-      .lead-close:active{ transform:scale(.94); }
-      .lead-voucher{
-        display:inline-flex; align-items:center; gap:7px; margin:0;
-        font-size:11.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
-        color:var(--gold-hi); border:1px solid var(--line); border-radius:999px; padding:6px 13px;
-        background:rgba(208,170,92,.09);
-      }
-      .lead-voucher::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--gold-hi); box-shadow:0 0 10px var(--gold-hi); }
-      .lead-title{
-        font-family:"Anton","Archivo",sans-serif; font-weight:400; text-transform:uppercase;
-        font-size:clamp(24px,6.4vw,30px); line-height:1.12; margin:14px 0 0; color:var(--ink);
-      }
-      .lead-title span{ color:var(--gold-hi); }
-      .lead-sub{ margin:10px 0 0; color:var(--muted); font-size:14.5px; line-height:1.55; }
-      .lead-sub b{ color:var(--gold-hi); font-weight:700; }
-      .lead-form{ margin-top:20px; display:grid; gap:14px; }
-      .lead-field label{
-        display:block; font-size:13px; font-weight:700; letter-spacing:.03em;
-        color:var(--ink); margin-bottom:6px;
-      }
-      .lead-field input, .lead-field textarea{
-        width:100%; font:inherit; font-size:16px; color:var(--ink);
-        background:#101013; border:1px solid rgba(255,255,255,.16); border-radius:11px;
-        padding:12px 14px; -webkit-appearance:none; appearance:none;
-      }
-      .lead-field textarea{ resize:vertical; min-height:74px; }
-      .lead-field input::placeholder, .lead-field textarea::placeholder{ color:var(--faint); }
-      .lead-field input:focus, .lead-field textarea:focus{
-        outline:none; border-color:var(--gold);
-        box-shadow:0 0 0 3px rgba(208,170,92,.25);
-      }
-      .lead-submit{
-        display:flex; align-items:center; justify-content:center; gap:10px;
-        width:100%; min-height:54px; padding:14px 20px; margin-top:2px;
-        border:none; border-radius:13px; cursor:pointer;
-        font:inherit; font-weight:800; font-size:16.5px; letter-spacing:.01em; color:#231a04;
-        background:linear-gradient(180deg,#ffd873, #f0b93e 55%, #d99a1f);
-        box-shadow:0 10px 26px rgba(240,185,62,.28), inset 0 1px 0 rgba(255,255,255,.55);
-        -webkit-tap-highlight-color:transparent;
-      }
-      .lead-submit:active{ transform:scale(.98); }
-      .lead-submit:disabled{ opacity:.6; cursor:wait; }
-      .lead-note{ margin:2px 0 0; text-align:center; color:var(--faint); font-size:12.5px; line-height:1.5; }
 
       /* ---------- STICKY BAWAH & FLOAT ---------- */
       .sticky-bars{ position:fixed; left:0; right:0; bottom:0; z-index:40; display:grid; gap:8px; padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:rgba(13,13,16,.88); backdrop-filter:blur(10px); border-top:1px solid rgba(255,255,255,.09); }
@@ -1001,41 +913,6 @@
       <p class="lb-cap" id="lbCap"></p>
     </div>
 
-    <!-- Modal form lead (GoFunTck) -->
-    <div class="lead-modal" id="leadModal" hidden role="dialog" aria-modal="true" aria-labelledby="leadTitle">
-      <div class="lead-card">
-        <button class="lead-close" id="leadClose" type="button" aria-label="Tutup form">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-        </button>
-        <p class="lead-voucher">Voucher Gratis Ongkir</p>
-        <h3 class="lead-title" id="leadTitle">Klaim <span>Voucher Gratis Ongkir</span> Kamu</h3>
-        <p class="lead-sub">Isi data singkat di bawah ini — setelah terkirim, kamu langsung diarahkan ke WhatsApp admin untuk melanjutkan pesanan.</p>
-        <form class="lead-form" id="leadForm" data-gofuntck-form data-wa-fallback="https://api.whatsapp.com/send?phone=6285194384640&text=Kode+Voucher+Gratis+Ongkir+%5B99132%5D%0A%0A%2AHalo+Min%2C+saya+tertarik+dengan+Coffiy.+Mau+tanya+dulu+soal+manfaat%2C+paket%2C+dan+harganya.%2A">
-          <div class="lead-field">
-            <label for="leadName">Nama</label>
-            <input id="leadName" name="name" type="text" autocomplete="name" placeholder="cth: Budi Santoso" required />
-          </div>
-          <div class="lead-field">
-            <label for="leadWa">No WA</label>
-            <input id="leadWa" name="wa_number" type="tel" inputmode="tel" autocomplete="tel" placeholder="cth: 0812xxxxxxx" required />
-          </div>
-          <div class="lead-field">
-            <label for="leadAddress">Alamat lengkap (opsional)</label>
-            <textarea id="leadAddress" name="address" autocomplete="street-address" placeholder="cth: Jl. Merdeka No. 10, Kel. Sukamaju, Kec. Cibinong, Kab. Bogor (opsional — bisa diisi nanti di WA)"></textarea>
-          </div>
-          <div class="lead-field">
-            <label for="leadCity">Kota</label>
-            <input id="leadCity" name="city" type="text" autocomplete="address-level2" placeholder="cth: Pekanbaru" required />
-          </div>
-          <button class="lead-submit" type="submit">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
-            Kirim &amp; Lanjut ke WhatsApp
-          </button>
-          <p class="lead-note">Voucher Gratis Ongkir otomatis ikut terbawa ke chat WhatsApp admin.</p>
-        </form>
-      </div>
-    </div>
-
     <!-- Floating WA -->
     <a class="wa-float" data-gofuntck-cta href="https://api.whatsapp.com/send?phone=6285194384640&text=Kode+Voucher+Gratis+Ongkir+%5B99132%5D%0A%0A%2AHalo+Min%2C+saya+tertarik+dengan+Coffiy.+Mau+tanya+dulu+soal+manfaat%2C+paket%2C+dan+harganya.%2A" target="_blank" rel="noopener" aria-label="Chat WhatsApp Admin COFFIY">
       <svg width="29" height="29" viewBox="0 0 24 24" fill="#ffffff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
@@ -1278,58 +1155,7 @@
         showTimer = setTimeout(showNext, 1500);
       })();
     </script>
-    <script>
-      /* ---------- Modal form lead GoFunTck ---------- */
-      (function () {
-        var modal = document.getElementById("leadModal");
-        var form = document.getElementById("leadForm");
-        if (!modal || !form) return;
-        var closeBtn = document.getElementById("leadClose");
-        var waHref = form.getAttribute("data-wa-fallback") || "";
 
-        function openModal(href) {
-          if (href) waHref = href;
-          modal.hidden = false;
-          document.body.style.overflow = "hidden";
-          requestAnimationFrame(function () { modal.classList.add("open"); });
-          var first = form.querySelector("input, textarea");
-          if (first) {
-            setTimeout(function () {
-              try { first.focus({ preventScroll: true }); } catch (err) { first.focus(); }
-            }, 90);
-          }
-        }
-        function closeModal() {
-          modal.hidden = true;
-          modal.classList.remove("open");
-          document.body.style.overflow = "";
-        }
-
-        /* Semua tombol WA membuka modal form dulu, bukan langsung ke WhatsApp */
-        Array.prototype.forEach.call(document.querySelectorAll("[data-gofuntck-cta]"), function (cta) {
-          cta.addEventListener("click", function (e) {
-            e.preventDefault();
-            openModal(cta.getAttribute("href"));
-          });
-        });
-
-        closeBtn.addEventListener("click", closeModal);
-        modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
-        document.addEventListener("keydown", function (e) {
-          if (e.key === "Escape" && !modal.hidden) closeModal();
-        });
-
-        /* Cadangan bila tracker GoFunTck gagal dimuat: form tetap membuka
-           link WhatsApp asli seperti sebelumnya. Bila tracker termuat,
-           tracker yang mengirim lead lalu mengarahkan ke WhatsApp admin. */
-        form.addEventListener("submit", function (e) {
-          if (window.GoFunTck) return;
-          e.preventDefault();
-          if (waHref) window.open(waHref, "_blank", "noopener");
-          closeModal();
-        });
-      })();
-    </script>
     <script src="https://gofuntck.vercel.app/tracker.js" data-business="coffiy-stamina-lr3jj9" data-api="https://gofuntck.vercel.app/api/track"></script>
   </body>
 </html>
